@@ -2,7 +2,6 @@
 #include <cstdio>
 using namespace std;
 
-// формирование файла F1 (10 строк)
 void createFile(const char* name) {
     FILE* f = fopen(name, "w");
     if (f == NULL) {
@@ -22,7 +21,7 @@ void createFile(const char* name) {
     fclose(f);
 }
 
-// печать файла
+
 void printFile(const char* name) {
     FILE* f = fopen(name, "r");
     if (f == NULL) {
@@ -35,7 +34,7 @@ void printFile(const char* name) {
     fclose(f);
 }
 
-// копирование строк с номера from по номер to из файла src в файл dst
+
 void copyLines(const char* src, const char* dst, int from, int to) {
     FILE* in = fopen(src, "r");
     FILE* out = fopen(dst, "w");
@@ -44,7 +43,7 @@ void copyLines(const char* src, const char* dst, int from, int to) {
         return;
     }
     char buf[255];
-    int num = 1;                            // номер текущей строки
+    int num = 1;                           
     while (fgets(buf, 255, in) != NULL) {
         if (num >= from && num <= to)
             fputs(buf, out);
@@ -54,7 +53,7 @@ void copyLines(const char* src, const char* dst, int from, int to) {
     fclose(out);
 }
 
-// проверка: русская гласная ли буква, с которой начинается c (буква = 2 байта)
+
 bool isVowel(const char* c) {
     const char* vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯ";
     for (int k = 0; vowels[k] != '\0'; k += 2)
@@ -63,7 +62,7 @@ bool isVowel(const char* c) {
     return false;
 }
 
-// подсчёт гласных букв в файле
+
 int countVowels(const char* name) {
     FILE* f = fopen(name, "r");
     if (f == NULL) {
@@ -76,7 +75,7 @@ int countVowels(const char* name) {
         for (int i = 0; buf[i] != '\0'; i++) {
             if (isVowel(&buf[i])) {
                 count++;
-                i++;                        // пропускаем второй байт буквы
+                i++;                        
             }
         }
     }
@@ -85,7 +84,7 @@ int countVowels(const char* name) {
 }
 
 int main() {
-    int K = 3;                              // начальная строка
+    int K = 3;                            
 
     createFile("F1.txt");
     cout << "Файл F1:\n";
